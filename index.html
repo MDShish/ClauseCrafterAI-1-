@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG PDF Q&A System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>RAG PDF Q&A System</h1>
+            <p class="subtitle">Intelligent document processing with Retrieval Augmented Generation</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-grid">
+            <!-- Document Upload Section -->
+            <section class="upload-section">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Document Upload</h2>
+                        
+                        <!-- URL Input -->
+                        <div class="form-group">
+                            <label class="form-label" for="pdfUrl">PDF Document URL</label>
+                            <input type="url" id="pdfUrl" class="form-control" 
+                                   placeholder="Enter PDF URL..."
+                                   value="https://hackrx.blob.core.windows.net/assets/policy.pdf?sv=2023-01-03&st=2025-07-04T09%3A11%3A24Z&se=2027-07-05T09%3A11%3A00Z&sr=b&sp=r&sig=N4a9OU0w0QXO6AOIBiu4bpl7AXvEZogeT%2FjUHNO7HzQ%3D">
+                        </div>
+                        
+                        <!-- File Upload -->
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <svg class="upload-icon" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7,10 12,15 17,10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <p>Drag and drop PDF here or <button type="button" class="upload-link" id="browseBtn">browse files</button></p>
+                                <p class="upload-hint">Supports PDF documents up to 50MB</p>
+                            </div>
+                            <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                        </div>
+                        
+                        <button id="processBtn" class="btn btn--primary btn--full-width">
+                            <span id="processText">Process Document</span>
+                            <div id="processSpinner" class="spinner hidden"></div>
+                        </button>
+                        
+                        <!-- Processing Status -->
+                        <div id="processingStatus" class="processing-status hidden">
+                            <div class="status-message" id="statusMessage">Initializing...</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                            <div class="processing-details" id="processingDetails"></div>
+                        </div>
+                        
+                        <!-- Document Info -->
+                        <div id="documentInfo" class="document-info hidden">
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <span class="info-label">Pages:</span>
+                                    <span id="pageCount">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Chunks:</span>
+                                    <span id="chunkCount">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Words:</span>
+                                    <span id="wordCount">-</span>
+                                </div>
+                                <div class="info-item">
+                                    <span class="info-label">Status:</span>
+                                    <span id="docStatus" class="status status--success">Ready</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Q&A Section -->
+            <section class="qa-section">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Ask Questions</h2>
+                        
+                        <!-- Sample Questions -->
+                        <div class="sample-questions">
+                            <h3>Sample Questions</h3>
+                            <div class="question-chips" id="questionChips">
+                                <!-- Sample questions will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Question Input -->
+                        <div class="form-group">
+                            <label class="form-label" for="questionInput">Your Question</label>
+                            <textarea id="questionInput" class="form-control" rows="3" 
+                                      placeholder="Ask any question about the document..."></textarea>
+                        </div>
+                        
+                        <button id="askBtn" class="btn btn--primary">
+                            <span id="askText">Get Answer</span>
+                            <div id="askSpinner" class="spinner hidden"></div>
+                        </button>
+                        
+                        <!-- Answer Display -->
+                        <div id="answerSection" class="answer-section hidden">
+                            <h3>Answer</h3>
+                            <div id="answerContent" class="answer-content"></div>
+                            <div id="answerMeta" class="answer-meta"></div>
+                            
+                            <!-- Sources -->
+                            <div id="sourcesSection" class="sources-section">
+                                <h4>Sources</h4>
+                                <div id="sourcesList" class="sources-list"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Question History -->
+        <section id="historySection" class="history-section hidden">
+            <div class="card">
+                <div class="card__body">
+                    <div class="history-header">
+                        <h2>Question History</h2>
+                        <button id="clearHistoryBtn" class="btn btn--outline btn--sm">Clear History</button>
+                    </div>
+                    <div id="historyList" class="history-list"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
